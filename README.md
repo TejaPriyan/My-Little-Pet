@@ -26,7 +26,7 @@ A cozy pixel-art companion by **Teja Priyan**: a Windows desktop pet and an inst
 
 ## Download and install
 
-**Windows 10/11, 64-bit:** choose the original Free 1.1.0 or Plus 1.6.0 from the [download page](https://tejapriyan.github.io/My-Little-Pet/#download). Both are free and bundle Python. Verify against [SHA256SUMS.txt](my-little-pet-site/dist/downloads/SHA256SUMS.txt). Installers are unsigned; keep Windows security enabled and contact support if blocked. Press **D** after setup for desktop mode.
+**Windows 10/11, 64-bit:** install directly from the [Microsoft Store](https://apps.microsoft.com/detail/9PD69QVBF32D) (recommended — signed for Smart App Control), or download the standalone setup from [itch.io](https://tejapriyan.itch.io/mylittlepet#download). Verify standalone installers against [SHA256SUMS.txt](my-little-pet-site/dist/downloads/SHA256SUMS.txt). Press **D** after setup for desktop mode.
 
 **Android / iPhone:** open [the mobile app](https://tejapriyan.github.io/My-Little-Pet/app/) in Chrome on Android or Safari on iPhone. Choose Install app / Add to Home Screen (Safari: Share → Add to Home Screen). Wait for **Ready for offline visits** in Settings. This is a PWA, not an APK or IPA. The mobile pet stays inside the app.
 

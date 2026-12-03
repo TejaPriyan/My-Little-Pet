@@ -8,7 +8,7 @@ const files=await walk(root),names=files.map(f=>path.relative(root,f).replaceAll
 for(const n of names)assert(!/(^|\/)(?:\.env[^/]*|payment-server|checkout\.mjs|payment-key\.json|entitlement\.mjs|node_modules|private-releases)|\.(?:msix|py|pyw|pem|key)$/.test(n),`Private file: ${n}`);
 assert(names.includes('app/app.mjs'));assert(names.includes('app/sw.js'));
 const release=JSON.parse(await readFile(path.join(root,'downloads/release.json'),'utf8'));
-assert.equal(release.downloads.length,2);
+assert.equal(release.downloads.length,1);
 assert.deepEqual(names.filter(n=>n.endsWith('.exe')).sort(),release.downloads.map(d=>'downloads/'+d.file).sort());
 for(const d of release.downloads){assert(d.free);const bytes=await readFile(path.join(root,'downloads',d.file));assert.equal(createHash('sha256').update(bytes).digest('hex'),d.sha256);assert(bytes.length>1000000)}
 let count=0;
@@ -23,6 +23,6 @@ for(const file of files.filter(f=>/\.(html|js|mjs|json|css|txt)$/.test(f))){
   assert((await stat(target)).isFile(),`Missing ${value} in ${name}`);if(url.hash)assert((await readFile(target,'utf8')).includes(`id="${url.hash.slice(1)}"`));count++;
  }
 }
-const home=await readFile(path.join(root,'index.html'),'utf8');assert(home.includes('https://tejapriyan.itch.io/mylittlepet'));assert(home.includes('https://buymeacoffee.com/tejapriyan'));
+const home=await readFile(path.join(root,'index.html'),'utf8');assert(home.includes('https://apps.microsoft.com/detail/9PD69QVBF32D'));assert(home.includes('https://tejapriyan.itch.io/mylittlepet'));assert(home.includes('https://buymeacoffee.com/tejapriyan'));assert(!home.includes('MyLittlePet-1.1.0'));assert(!home.includes('Free 1.1.0'));
 assert((await readFile(path.join(root,'app/index.html'),'utf8')).includes('https://buymeacoffee.com/tejapriyan'));
-console.log(`PASS public release: ${names.length} files, ${count} links, two verified free installers, mobile room and optional support`);
+console.log(`PASS public release: ${names.length} files, ${count} links, Microsoft Store + itch.io release, mobile room and optional support`);

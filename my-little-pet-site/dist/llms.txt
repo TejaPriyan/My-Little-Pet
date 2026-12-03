@@ -1,6 +1,6 @@
 # My Little Pet
 
-Free virtual-pet games by Teja Priyan. Free and Plus Windows downloads and an installable mobile pet room. No checkout, subscription or activation. Game items use earned coins only. Optional support: https://buymeacoffee.com/tejapriyan
+Free virtual-pet game by Teja Priyan for Windows (Microsoft Store: https://apps.microsoft.com/detail/9PD69QVBF32D and itch.io: https://tejapriyan.itch.io/mylittlepet) and an installable mobile pet room. No checkout, subscription or activation. Game items use earned coins only. Optional support: https://buymeacoffee.com/tejapriyan
 
 - [Downloads](https://www.mylittlepet.in/#download)
 - [Guide](https://www.mylittlepet.in/guide.html)
