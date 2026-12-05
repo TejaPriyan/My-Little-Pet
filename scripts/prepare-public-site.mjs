@@ -15,7 +15,7 @@ async function copy(file){
  if(/\.(html|xml|txt)$/.test(file))await writeFile(to,(await readFile(from,'utf8')).replaceAll('https://www.mylittlepet.in',base));else await copyFile(from,to);copied++;
 }
 async function tree(folder){for(const entry of await readdir(path.join(src,folder),{withFileTypes:true})){const file=folder+'/'+entry.name;if(entry.isSymbolicLink())throw new Error('Symlinks cannot be published');if(entry.isDirectory())await tree(file);else if(/\.(?:html|mjs|js|css|webmanifest|json|png|gif|svg|ico|woff2?|ttf)$/.test(file)&&!/(?:entitlement|payment|checkout|secret|\.env)/i.test(file))await copy(file);else throw new Error('Unexpected public asset: '+file)}}
-for(const file of [...pages,'style.css','plus.css','site.js','robots.txt','sitemap.xml','llms.txt','google2af4e1ed3191321d.html',...downloads.map(n=>'downloads/'+n)])await copy(file);
+for(const file of [...pages,'style.css','plus.css','site.js','analytics.js','robots.txt','sitemap.xml','llms.txt','google2af4e1ed3191321d.html',...downloads.map(n=>'downloads/'+n)])await copy(file);
 await tree('assets');await tree('app');
 await writeFile(path.join(out,'404.html'),`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found — My Little Pet</title></head><body><h1>This little path ends here.</h1><p><a href="${base}/">Return to My Little Pet</a> or <a href="${base}/app/">open your free pet room</a>.</p></body></html>`);
 await writeFile(path.join(out,'.nojekyll'),'');
