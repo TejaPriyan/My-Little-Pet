@@ -42,7 +42,7 @@ def test_playful():
         assert d.ball.topleft!=home
         d.save_layout();assert p.desktop_layout['ball']==[home[0]/d.w,home[1]/d.h]
         d.command('quiet');assert d.fun.mode is None and d.ball.topleft==home
-        d.command('quiet');d.command('peek');assert d.fun.mode=='peek'
+        d.command('quiet');p.x,p.y=d.w/2,d.h/2;d.command('peek');assert d.fun.mode=='peek'
         pos=(int(p.x),int(p.y-12))
         d.event(pygame.event.Event(pygame.MOUSEBUTTONDOWN,button=1,pos=pos))
         d.event(pygame.event.Event(pygame.MOUSEBUTTONUP,button=1,pos=pos))

@@ -109,6 +109,9 @@ def test_games():
         game = cls(g.ui, p, g.audio, g.fx, g._on_minigame_finish)
         g.overlay = game
         game.score = 24
+        if isinstance(game, TreatDropGame):
+            # Suppress random thorn spawns for the single 31s jump; drops are tested deterministically below.
+            game.spawn_timer = 99
         previous_level = p.level
         game.update(31, (240, 210))
         assert game.state == "results" and p.level > previous_level
