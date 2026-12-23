@@ -24,6 +24,9 @@ teja-pet/save/
 !.env.example
 *.pem
 *.key
+*.pfx
+*.cer
+*.msix
 .openai/
 .aws/
 .codex/
