@@ -139,7 +139,7 @@ class PackageSafety(unittest.TestCase):
             verify.verify(package, inventory)
 
     def test_specs_bundle_pet_ico_and_tray_resolves_icon(self):
-        for spec_name in ("MyLittlePet.spec", "MyLittlePetPlus.spec"):
+        for spec_name in ("MyLittlePet.spec", "MyLittlePetPlus.spec", "MyLittlePetPlusStore.spec"):
             spec_text = (PACKAGING / spec_name).read_text(encoding="utf-8")
             self.assertIn("pet.ico", spec_text)
             self.assertIn("datas=", spec_text)

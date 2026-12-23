@@ -74,10 +74,10 @@ def write_manifest(path, identity):
 
 def check_payload(payload):
     if not (payload / EXE).is_file():
-        raise ValueError(f"Build packaging/MyLittlePetPlus.spec first; {EXE} is required")
+        raise ValueError(f"Build packaging/MyLittlePetPlus.spec or packaging/MyLittlePetPlusStore.spec first; {EXE} is required")
     internal = payload / "_internal"
     if internal.exists() and not (internal / "assets").is_dir():
-        raise ValueError("Build packaging/MyLittlePetPlus.spec first; a directory payload with _internal requires _internal/assets")
+        raise ValueError("Build packaging/MyLittlePetPlus.spec or packaging/MyLittlePetPlusStore.spec first; a directory payload with _internal requires _internal/assets")
     for file in payload.rglob("*"):
         if file.is_symlink() or file.is_junction():
             raise ValueError("Package payload must not contain links or junctions")
